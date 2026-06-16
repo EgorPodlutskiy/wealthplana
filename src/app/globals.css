@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+@source "../app";
+@source "../components";
+@source "../lib";
+@source "../store";
+@source "../domain";
+
+@source inline(
+  "flex-1",
+  "w-full",
+  "px-4",
+  "px-5",
+  "px-8",
+  "py-6",
+  "py-8",
+  "md:flex",
+  "md:hidden",
+  "md:w-64",
+  "md:shrink-0",
+  "md:pb-0",
+  "sm:px-6",
+  "sm:py-8",
+  "lg:px-8",
+  "sm:grid-cols-2",
+  "sm:grid-cols-4",
+  "grid-cols-2",
+  "grid-cols-4",
+  "max-md:block",
+  "hidden"
+);
+
+:root {
+  --background: #f4f6fa;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --foreground: #0f172a;
+  --muted: #64748b;
+  --muted-foreground: #94a3b8;
+  --border: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eef2ff;
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --danger: #dc2626;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 24px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 12px 40px rgba(79, 70, 229, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-inter);
+  --radius-xl: var(--radius);
+  --radius-lg: var(--radius-sm);
+}
+
+/* App shell layout — гарантированные размеры независимо от Tailwind scan */
+.app-sidebar {
+  display: none;
+  width: 16rem;
+  flex-shrink: 0;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+}
+
+@media (min-width: 768px) {
+  .app-sidebar {
+    display: flex;
+  }
+}
+
+.app-main {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.app-shell-inner {
+  width: 100%;
+  padding: 1.5rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .app-shell-inner {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-shell-inner {
+    padding: 2rem 2rem;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Prevent flex/grid children from breaking layout */
+.min-w-0 {
+  min-width: 0;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out forwards;
+}
+
+.progress-animate {
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.recharts-wrapper,
+.recharts-responsive-container {
+  min-width: 0 !important;
+}
+
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
